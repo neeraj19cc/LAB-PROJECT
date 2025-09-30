@@ -1,4 +1,4 @@
--- Initialize hotel management database tables
+ -- Initialize hotel management database tables
 
 -- Users table for authentication
 CREATE TABLE IF NOT EXISTS users (

@@ -1,4 +1,4 @@
--- Add room_type column to rooms table and checkout functionality
+ -- Add room_type column to rooms table and checkout functionality
 ALTER TABLE rooms ADD COLUMN room_type TEXT DEFAULT 'Non-AC';
 
 -- Add checkout_date column to bookings table for tracking actual checkout

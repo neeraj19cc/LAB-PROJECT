@@ -1,4 +1,4 @@
--- Adding room status tracking and manual vacate support
+ -- Adding room status tracking and manual vacate support
 -- Update rooms table to include status field for availability management
 ALTER TABLE rooms ADD COLUMN status TEXT DEFAULT 'available';
 

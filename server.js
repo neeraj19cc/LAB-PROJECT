@@ -1,4 +1,4 @@
-const express = require("express")
+ const express = require("express")
 const sqlite3 = require("sqlite3").verbose()
 const bcrypt = require("bcryptjs")
 const cors = require("cors")
@@ -126,6 +126,39 @@ app.post("/api/login", (req, res) => {
       success: true,
       message: "Login successful",
       user: { id: user.id, username: user.username },
+    })
+  })
+})
+
+// User registration endpoint
+app.post("/api/register", (req, res) => {
+  const { username, password } = req.body
+
+  if (!username || !password) {
+    return res.status(400).json({ error: "Username and password are required" })
+  }
+  if (password.length < 6) {
+    return res.status(400).json({ error: "Password must be at least 6 characters" })
+  }
+
+  db.get("SELECT id FROM users WHERE username = ?", [username], (err, existing) => {
+    if (err) {
+      return res.status(500).json({ error: "Database error" })
+    }
+    if (existing) {
+      return res.status(400).json({ error: "Username already exists" })
+    }
+
+    const hash = bcrypt.hashSync(password, 10)
+    db.run("INSERT INTO users (username, password_hash) VALUES (?, ?)", [username, hash], function (err) {
+      if (err) {
+        return res.status(500).json({ error: "Failed to create user" })
+      }
+      return res.json({
+        success: true,
+        message: "Registration successful",
+        user: { id: this.lastID, username },
+      })
     })
   })
 })
